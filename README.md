@@ -2,9 +2,6 @@
 
 A client-side startup pipeline and ecosystem tracker built with pure HTML5, CSS3, and vanilla JavaScript—no frameworks, build steps, or backend required.
 
-## Live Demo
-`https://<your-username>.github.io/<tracker-repo-name>/`
-
 ## Key Features
 - **Ecosystem Directory:** Browse pre-loaded sample startups or add new entries with sector, stage, funding notes, and website URLs.
 - **Search & Filtering:** Filter by sector or stage and search by keyword in real time.
