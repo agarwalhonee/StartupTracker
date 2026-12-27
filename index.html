@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startup Intelligence &amp; Ecosystem Tracker — Venture Ops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"></path>
+            <path d="m19 9-5 5-4-4-3 3"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Startup Intelligence &amp; Ecosystem Tracker</h1>
+          <p class="brand-subtitle">Ecosystem Pipeline &middot; Venture Ops</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="btn btn-glass btn-icon" type="button" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
+          <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="export-csv-btn" class="btn btn-glass" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Export CSV
+        </button>
+        <button id="open-add-btn" class="btn btn-light" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Startup
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Pipeline Summary Metrics">
+      <div class="kpi-card kpi-indigo">
+        <div class="kpi-label">Total Startups</div>
+        <div class="kpi-value" id="kpi-total">0</div>
+        <div class="kpi-meta">Tracked in local pipeline</div>
+      </div>
+      <div class="kpi-card kpi-cyan">
+        <div class="kpi-label">Seed Stage</div>
+        <div class="kpi-value" id="kpi-seed">0</div>
+        <div class="kpi-meta">Ready for cohort screening</div>
+      </div>
+      <div class="kpi-card kpi-violet">
+        <div class="kpi-label">Top Sector</div>
+        <div class="kpi-value" id="kpi-top-sector">—</div>
+        <div class="kpi-meta" id="kpi-top-sector-meta">Highest startup count</div>
+      </div>
+      <div class="kpi-card kpi-emerald">
+        <div class="kpi-label">Active &amp; Watchlist</div>
+        <div class="kpi-value" id="kpi-active">0</div>
+        <div class="kpi-meta">Active cohort or watchlist</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Sector Distribution Chart">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Sector Distribution</h2>
+          <span class="panel-subtitle">Live count across tracked sectors (pure CSS animated bars)</span>
+        </div>
+        <span class="panel-subtitle" id="chart-total-label">0 total</span>
+      </div>
+      <div class="chart-list" id="sector-chart"></div>
+    </section>
+
+    <section class="filter-bar" aria-label="Search and Filter Startups">
+      <div class="search-wrapper">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search-input" class="input search-input" type="text" placeholder="Search by startup name, problem, product, or keyword..." />
+      </div>
+
+      <select id="sector-filter" class="select filter-select" aria-label="Filter by sector">
+        <option value="All">All Sectors</option>
+        <option value="AI">AI</option>
+        <option value="SpaceTech">SpaceTech</option>
+        <option value="Sustainability">Sustainability</option>
+        <option value="SaaS">SaaS</option>
+        <option value="FinTech">FinTech</option>
+      </select>
+
+      <select id="stage-filter" class="select filter-select" aria-label="Filter by stage">
+        <option value="All">All Stages</option>
+        <option value="Idea">Idea</option>
+        <option value="Seed">Seed</option>
+        <option value="Growth">Growth</option>
+      </select>
+
+      <button id="reset-filters-btn" class="btn btn-secondary" type="button">Reset Filters</button>
+    </section>
+
+    <div class="results-meta" id="results-meta">Showing 0 startups</div>
+    <section class="cards-grid" id="cards-grid" aria-label="Startup Directory"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Startup Intelligence &amp; Ecosystem Tracker</strong>
+        <span class="footer-note">Built with HTML5, CSS3 &amp; Vanilla JS &middot; Client-side <code>localStorage</code></span>
+      </div>
+      <div class="footer-links">
+        <span>Venture Ops Portfolio Demo</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="add-modal-title">Add / Log Startup</h2>
+        <button class="btn btn-ghost" type="button" data-close="add-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="startup-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="f-name">Startup Name *</label>
+              <input class="input" id="f-name" type="text" required placeholder="e.g., SkyGrid Dynamics" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-sector">Sector *</label>
+              <select class="select" id="f-sector" required>
+                <option value="AI">AI</option>
+                <option value="SpaceTech">SpaceTech</option>
+                <option value="Sustainability">Sustainability</option>
+                <option value="SaaS">SaaS</option>
+                <option value="FinTech">FinTech</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-stage">Stage *</label>
+              <select class="select" id="f-stage" required>
+                <option value="Idea">Idea</option>
+                <option value="Seed">Seed</option>
+                <option value="Growth">Growth</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-cohort">Cohort Status *</label>
+              <select class="select" id="f-cohort" required>
+                <option value="Active">Active Cohort</option>
+                <option value="Watchlist">Watchlist</option>
+                <option value="Alumni">Alumni</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-funding">Funding / Stage Notes</label>
+              <input class="input" id="f-funding" type="text" placeholder="e.g., Bootstrapped / Pre-seed ₹80L" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-website">Website URL</label>
+              <input class="input" id="f-website" type="url" placeholder="https://example.com" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="f-problem">Problem Statement *</label>
+              <textarea class="textarea" id="f-problem" required placeholder="What core problem is the startup solving?"></textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="f-product">Product / Solution *</label>
+              <textarea class="textarea" id="f-product" required placeholder="One-to-two sentences describing the product."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-market">Target Market</label>
+              <input class="input" id="f-market" type="text" placeholder="e.g., Indian SMEs, Agri-cooperatives" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-competitors">Key Competitors</label>
+              <input class="input" id="f-competitors" type="text" placeholder="e.g., Competitor A, Competitor B" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-close="add-modal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Startup</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="brief-modal" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="brief-modal-title">1-Page Startup Intelligence Brief</h2>
+        <button class="btn btn-ghost" type="button" data-close="brief-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="brief-print-area"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" id="copy-brief-btn">Copy Brief</button>
+        <button class="btn btn-primary" type="button" id="print-brief-btn">Print Brief</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
